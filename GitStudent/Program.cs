@@ -24,7 +24,7 @@ namespace GitStudent
                 switch (choice)
                 {
                     case "1":
-                        Console.WriteLine("Add Student (Pending by Member 1)");
+                        AddStudent();
                         break;
                     case "2":
                         Console.WriteLine("Search Student (Pending by Member 2)");
@@ -43,7 +43,39 @@ namespace GitStudent
                 }
             }
         }
+        // متد اضافه کردن دانشجو (نفر اول)
+        static void AddStudent()
+        {
+            Console.Write("Enter student name: ");
+            string? name = Console.ReadLine();
 
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Name cannot be empty.");
+                return;
+            }
+
+            Console.Write("Enter student ID: ");
+            string? id = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                Console.WriteLine("Student ID cannot be empty.");
+                return;
+            }
+
+            Console.Write("Enter major: ");
+            string? major = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(major))
+            {
+                Console.WriteLine("Major cannot be empty.");
+                return;
+            }
+
+            students.Add(new Student(name.Trim(), id.Trim(), major.Trim()));
+            Console.WriteLine($"Student '{name.Trim()}' added successfully.");
+        }
         static void ShowAllStudents()
         {
             if (students.Count == 0)
