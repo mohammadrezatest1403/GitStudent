@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using System.Linq;
 namespace GitStudent
 {
     internal class Program
@@ -27,7 +27,7 @@ namespace GitStudent
                         Console.WriteLine("Add Student (Pending by Member 1)");
                         break;
                     case "2":
-                        Console.WriteLine("Search Student (Pending by Member 2)");
+                        SearchStudent();
                         break;
                     case "3":
                         Console.WriteLine("Delete Student (Pending by Member 3)");
@@ -43,7 +43,35 @@ namespace GitStudent
                 }
             }
         }
+        // متد جستجوی دانشجو (نفر دوم - پوریا)
+        static void SearchStudent()
+        {
+            Console.Write("Enter student name or ID to search: ");
+            string? query = Console.ReadLine();
 
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                Console.WriteLine("Search term cannot be empty.");
+                return;
+            }
+
+            // جستجوی غیرحساس به حروف بزرگ/کوچک در نام و شماره دانشجویی
+            var matches = students.Where(s =>
+                s.Name.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                s.StudentId.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+
+            if (matches.Count == 0)
+            {
+                Console.WriteLine("No student found matching your search.");
+                return;
+            }
+
+            Console.WriteLine($"Found {matches.Count} student(s):");
+            foreach (var s in matches)
+            {
+                Console.WriteLine($"- {s.Name} | ID: {s.StudentId} | Major: {s.Major}");
+            }
+        }
         static void ShowAllStudents()
         {
             if (students.Count == 0)
