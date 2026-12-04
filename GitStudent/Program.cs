@@ -1,48 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace GitStudent
-{
-    internal class Program
-    {
-        static List<Student> students = new List<Student>();
-
-        static void Main(string[] args)
+        // متد جستجوی دانشجو (نفر دوم - پوریا)
+        static void SearchStudent()
         {
-            while (true)
+            Console.Write("Enter student name or ID to search: ");
+            string? query = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(query))
             {
-                Console.WriteLine("\n===== Git Student Manager =====");
-                Console.WriteLine("1. Add Student");
-                Console.WriteLine("2. Search Student");
-                Console.WriteLine("3. Delete Student");
-                Console.WriteLine("4. Show All Students");
-                Console.WriteLine("0. Exit");
+                Console.WriteLine("Search term cannot be empty.");
+                return;
+            }
 
-                Console.Write("Select an option: ");
-                string? choice = Console.ReadLine();
+            // جستجوی غیرحساس به حروف بزرگ/کوچک در نام و شماره دانشجویی
+            var matches = students.Where(s =>
+                s.Name.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase) ||
+                s.StudentId.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
 
-                switch (choice)
-                {
-                    case "1":
-                        AddStudent();
-                        break;
-                    case "2":
-                        Console.WriteLine("Search Student (Pending by Member 2)");
-                        break;
-                    case "3":
-                        Console.WriteLine("Delete Student (Pending by Member 3)");
-                        break;
-                    case "4":
-                        ShowAllStudents();
-                        break;
-                    case "0":
-                        return;
-                    default:
-                        Console.WriteLine("Invalid option!");
-                        break;
-                }
+            if (matches.Count == 0)
+            {
+                Console.WriteLine("No student found matching your search.");
+                return;
+            }
+
+            Console.WriteLine($"Found {matches.Count} student(s):");
+            foreach (var s in matches)
+            {
+                Console.WriteLine($"- {s.Name} | ID: {s.StudentId} | Major: {s.Major}");
             }
         }
+
         // متد اضافه کردن دانشجو (نفر اول)
         static void AddStudent()
         {
@@ -76,31 +61,3 @@ namespace GitStudent
             students.Add(new Student(name.Trim(), id.Trim(), major.Trim()));
             Console.WriteLine($"Student '{name.Trim()}' added successfully.");
         }
-        static void ShowAllStudents()
-        {
-            if (students.Count == 0)
-            {
-                Console.WriteLine("No students in the list.");
-                return;
-            }
-            foreach (var s in students)
-            {
-                Console.WriteLine($"- {s.Name} | ID: {s.StudentId} | Major: {s.Major}");
-            }
-        }
-    }
-
-    class Student
-    {
-        public string Name { get; set; }
-        public string StudentId { get; set; }
-        public string Major { get; set; }
-
-        public Student(string name, string studentId, string major)
-        {
-            Name = name;
-            StudentId = studentId;
-            Major = major;
-        }
-    }
-}
