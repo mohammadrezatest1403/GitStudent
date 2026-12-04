@@ -30,7 +30,7 @@ namespace GitStudent
                         Console.WriteLine("Search Student (Pending by Member 2)");
                         break;
                     case "3":
-                        Console.WriteLine("Delete Student (Pending by Member 3)");
+                        DeleteStudent();
                         break;
                     case "4":
                         ShowAllStudents();
@@ -43,7 +43,42 @@ namespace GitStudent
                 }
             }
         }
+        // متد حذف دانشجو (نفر سوم - علیرضا)
+        static void DeleteStudent()
+        {
+            Console.Write("Enter student ID to delete: ");
+            string? id = Console.ReadLine();
 
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                Console.WriteLine("Student ID cannot be empty.");
+                return;
+            }
+
+            // پیدا کردن دانشجو بر اساس شماره دانشجویی
+            var studentToDelete = students.FirstOrDefault(s =>
+                s.StudentId.Equals(id.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (studentToDelete == null)
+            {
+                Console.WriteLine("Student not found.");
+                return;
+            }
+
+            Console.WriteLine($"Found: {studentToDelete.Name} | ID: {studentToDelete.StudentId} | Major: {studentToDelete.Major}");
+            Console.Write("Are you sure you want to delete this student? (y/n): ");
+            string? confirm = Console.ReadLine();
+
+            if (confirm?.Trim().ToLower() == "y")
+            {
+                students.Remove(studentToDelete);
+                Console.WriteLine("Student deleted successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Deletion cancelled.");
+            }
+        }
         static void ShowAllStudents()
         {
             if (students.Count == 0)
